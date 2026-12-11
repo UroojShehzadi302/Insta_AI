@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Model comparison · InstaTrust AI{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="section-kicker">MODEL LAB / EVALUATION</div><h1>Three models.<br><span>One clear comparison.</span></h1><p>Compare the classifiers using the saved held-out test metrics from this project.</p></section>
+<section class="metric-grid">
+{% for name, key, label in [('Logistic Regression','Logistic Regression','Linear baseline'),('Random Forest','Random Forest','Ensemble model'),('XGBoost','XGBoost','Selected model')] %}
+<div class="metric-card {% if name == metrics.best_model %}metric-highlight{% endif %}">
+  <div class="metric-card-top"><span>{{ label }}</span>{% if name == metrics.best_model %}<b class="best-pill">BEST MODEL</b>{% endif %}</div>
+  <h3>{{ name }}</h3><div class="big-metric">{{ "%.2f"|format(metrics.models.get(key, {}).get('test_f1_macro', 0)*100) }}<small>%</small></div><span class="metric-caption">Test Macro F1-score</span>
+  <div class="mini-metrics"><div><span>Accuracy</span><b>{{ "%.2f"|format(metrics.models.get(key, {}).get('test_accuracy', 0)*100) }}%</b></div><div><span>Precision</span><b>{{ "%.2f"|format(metrics.models.get(key, {}).get('test_precision_macro', 0)*100) }}%</b></div><div><span>Recall</span><b>{{ "%.2f"|format(metrics.models.get(key, {}).get('test_recall_macro', 0)*100) }}%</b></div></div>
+</div>
+{% endfor %}
+</section>
+<section class="chart-grid">
+<div class="chart-card chart-wide"><div class="chart-title"><div><div class="section-kicker">PERFORMANCE OVERVIEW</div><h2>Metric comparison</h2></div><span class="chart-tag">TEST SET · %</span></div><div class="chart-wrap tall"><canvas id="metricsChart"></canvas></div></div>
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">MODEL SELECTION</div><h2>Macro F1 score</h2></div></div><div class="chart-wrap"><canvas id="f1Chart"></canvas></div><p class="chart-note">Macro F1 gives equal weight to each of the three classes.</p></div>
+</section>
+<section class="chart-grid">
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">CLASS PERFORMANCE</div><h2>Best model by class</h2></div></div><div class="chart-wrap"><canvas id="classChart"></canvas></div></div>
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">MODEL DETAILS</div><h2>Evaluation notes</h2></div></div><div class="notes-list"><div><span class="note-dot violet-dot"></span><div><b>Logistic Regression</b><p>Linear baseline for comparison.</p></div></div><div><span class="note-dot cyan-dot"></span><div><b>Random Forest</b><p>Tree-based ensemble classifier.</p></div></div><div><span class="note-dot pink-dot"></span><div><b>XGBoost</b><p>Highest test Macro F1 in the saved evaluation; selected as the best model.</p></div></div></div><div class="evaluation-foot">Best model: <b>{{ metrics.best_model }}</b></div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const modelNames = {{ metrics.models.keys()|list|tojson }};
+const modelData = {{ metrics.models|tojson }};
+const report = {{ metrics.classification_report|tojson }};
+const palette = ['#9b8cff','#45d6d0','#ff82b2'];
+const common = {responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#aeb8d0',usePointStyle:true,boxWidth:8,padding:18}},tooltip:{backgroundColor:'#171f35',titleColor:'#fff',bodyColor:'#dce3f5',borderColor:'#34405e',borderWidth:1}},scales:{x:{ticks:{color:'#aeb8d0'},grid:{display:false}},y:{beginAtZero:true,max:100,ticks:{color:'#8490aa',callback:v=>v+'%'},grid:{color:'rgba(145,160,195,.12)'}}}};
+new Chart(document.getElementById('metricsChart'),{type:'bar',data:{labels:modelNames,datasets:[{label:'Accuracy',data:modelNames.map(n=>modelData[n].test_accuracy*100),backgroundColor:'#9b8cff',borderRadius:6},{label:'Precision',data:modelNames.map(n=>modelData[n].test_precision_macro*100),backgroundColor:'#45d6d0',borderRadius:6},{label:'Recall',data:modelNames.map(n=>modelData[n].test_recall_macro*100),backgroundColor:'#ff82b2',borderRadius:6},{label:'Macro F1',data:modelNames.map(n=>modelData[n].test_f1_macro*100),backgroundColor:'#f4c46b',borderRadius:6}]},options:{...common,scales:{...common.scales,x:{...common.scales.x,ticks:{...common.scales.x.ticks,maxRotation:0}},y:{...common.scales.y,min:80}}}});
+new Chart(document.getElementById('f1Chart'),{type:'bar',data:{labels:modelNames,datasets:[{label:'Macro F1',data:modelNames.map(n=>modelData[n].test_f1_macro*100),backgroundColor:palette,borderRadius:7}]},options:{...common,indexAxis:'y',plugins:{...common.plugins,legend:{display:false}},scales:{x:{beginAtZero:false,min:80,max:100,ticks:{color:'#8490aa',callback:v=>v+'%'},grid:{color:'rgba(145,160,195,.12)'}},y:{ticks:{color:'#aeb8d0'},grid:{display:false}}}}});
+const classNames=['Normal','Suspicious','Fake'];
+new Chart(document.getElementById('classChart'),{type:'bar',data:{labels:classNames,datasets:[{label:'Precision',data:classNames.map(n=>(report[n]?.precision||0)*100),backgroundColor:'#9b8cff',borderRadius:5},{label:'Recall',data:classNames.map(n=>(report[n]?.recall||0)*100),backgroundColor:'#45d6d0',borderRadius:5},{label:'F1-score',data:classNames.map(n=>(report[n]?.['f1-score']||0)*100),backgroundColor:'#ff82b2',borderRadius:5}]},options:common});
+</script>
+{% endblock %}

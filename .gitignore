@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.zip
+.env
+Rplots.pdf
+.Rhistory
+.Rproj.user/
+# Instagram authentication/session files (never commit these)
+session-*
+*.session
+# Office temporary lock files
+~$*

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>{% block title %}InstaTrust AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark">IT</span><span>InstaTrust <b>AI</b></span></a>
+    <div class="nav-links">
+      <a class="{% if request.endpoint == 'main.home' %}active{% endif %}" href="{{ url_for('main.home') }}">Home</a>
+      <a class="{% if request.endpoint == 'main.dashboard' %}active{% endif %}" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+      <a class="{% if request.endpoint == 'main.models' %}active{% endif %}" href="{{ url_for('main.models') }}">Models</a>
+      <a class="{% if request.endpoint == 'main.about' %}active{% endif %}" href="{{ url_for('main.about') }}">About</a>
+    </div>
+    <a class="nav-cta" href="{{ url_for('main.manual') }}">Manual analysis <span>↗</span></a>
+  </nav>
+  <main class="page-shell">{% block content %}{% endblock %}</main>
+  <footer class="footer"><div class="footer-brand">InstaTrust AI</div><p>AI-powered Instagram account risk analysis</p></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

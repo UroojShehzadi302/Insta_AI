@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Manual analysis · InstaTrust AI{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="section-kicker">ALTERNATIVE DATA INPUT</div><h1>Manual profile <span>analysis.</span></h1><p>Use this option when Instagram blocks automatic profile fetching. Enter the details visible on the profile.</p></section>
+<section class="form-card">
+{% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+<form action="{{ url_for('main.manual') }}" method="POST" class="manual-form">
+<div class="form-section-title"><span>01</span><div><b>Profile information</b><small>Basic account identity</small></div></div>
+<label>Instagram username<input type="text" name="username" placeholder="e.g. sample_account" required></label>
+<div class="form-two"><label>Full name<input type="text" name="full_name" placeholder="Profile display name"></label><label>External URL<input type="text" name="external_url" placeholder="https://..."></label></div>
+<label>Bio<textarea name="bio" rows="3" placeholder="Copy the profile bio (if available)"></textarea></label>
+<div class="form-section-title spaced"><span>02</span><div><b>Account statistics</b><small>Numbers shown on the Instagram profile</small></div></div>
+<div class="form-three"><label>Posts<input type="number" name="posts" min="0" value="0" required></label><label>Followers<input type="number" name="followers" min="0" value="0" required></label><label>Following<input type="number" name="following" min="0" value="0" required></label></div>
+<div class="form-two"><label>Profile picture<select name="has_profile_pic"><option value="yes">Available</option><option value="no">Not available</option></select></label><label>Account privacy<select name="is_private"><option value="no">Public</option><option value="yes">Private</option></select></label></div>
+<button class="btn btn-primary submit-btn" type="submit">Run AI analysis →</button>
+</form></section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{
+    "best_model": "XGBoost",
+    "overall_metrics": {
+        "accuracy": 0.9153846153846154,
+        "precision_macro": 0.8946712789949199,
+        "recall_macro": 0.9109938674502036,
+        "f1_macro": 0.9025018975375115
+    },
+    "per_class_report": {
+        "Normal": {
+            "precision": 0.9487179487179487,
+            "recall": 0.9226932668329177,
+            "f1-score": 0.9355246523388117,
+            "support": 401.0
+        },
+        "Suspicious": {
+            "precision": 0.8503401360544217,
+            "recall": 0.8928571428571429,
+            "f1-score": 0.8710801393728222,
+            "support": 140.0
+        },
+        "Fake": {
+            "precision": 0.8849557522123894,
+            "recall": 0.9174311926605505,
+            "f1-score": 0.9009009009009009,
+            "support": 109.0
+        },
+        "accuracy": 0.9153846153846154,
+        "macro avg": {
+            "precision": 0.8946712789949199,
+            "recall": 0.9109938674502036,
+            "f1-score": 0.9025018975375115,
+            "support": 650.0
+        },
+        "weighted avg": {
+            "precision": 0.9168364514994876,
+            "recall": 0.9153846153846154,
+            "f1-score": 0.915838158920395,
+            "support": 650.0
+        }
+    },
+    "per_source_scores": {
+        "d1_kaggle": {
+            "accuracy": 0.8571428571428571,
+            "macro_f1": 0.5921658986175115,
+            "test_rows": 126
+        },
+        "d2_instafake_fake": {
+            "accuracy": 0.9385964912280702,
+            "macro_f1": 0.6260912995704725,
+            "test_rows": 228
+        },
+        "d3_instafake_automated": {
+            "accuracy": 0.9222972972972973,
+            "macro_f1": 0.6187543894366389,
+            "test_rows": 296
+        }
+    }
+}

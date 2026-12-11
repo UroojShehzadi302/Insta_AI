@@ -1,0 +1,102 @@
+{
+  "rows_combined": 3250,
+  "availability_before_fill_pct": {
+    "d1_kaggle": {
+      "has_profile_pic": 100.0,
+      "username_length": 0.0,
+      "username_digit_ratio": 100.0,
+      "fullname_words": 100.0,
+      "fullname_digit_ratio": 100.0,
+      "name_equals_username": 100.0,
+      "bio_length": 100.0,
+      "has_external_url": 100.0,
+      "is_private": 100.0,
+      "posts": 100.0,
+      "followers": 100.0,
+      "following": 100.0
+    },
+    "d2_instafake_fake": {
+      "has_profile_pic": 100.0,
+      "username_length": 100.0,
+      "username_digit_ratio": 100.0,
+      "fullname_words": 0.0,
+      "fullname_digit_ratio": 0.0,
+      "name_equals_username": 0.0,
+      "bio_length": 100.0,
+      "has_external_url": 0.0,
+      "is_private": 100.0,
+      "posts": 100.0,
+      "followers": 100.0,
+      "following": 100.0
+    },
+    "d3_instafake_automated": {
+      "has_profile_pic": 0.0,
+      "username_length": 100.0,
+      "username_digit_ratio": 100.0,
+      "fullname_words": 0.0,
+      "fullname_digit_ratio": 0.0,
+      "name_equals_username": 0.0,
+      "bio_length": 100.0,
+      "has_external_url": 100.0,
+      "is_private": 0.0,
+      "posts": 100.0,
+      "followers": 100.0,
+      "following": 100.0
+    }
+  },
+  "dropped_cross_source_duplicates": 0,
+  "dropped_conflicting_labels": 0,
+  "values_filled_by_known_facts": {
+    "d3_is_private_set_to_0": 1393
+  },
+  "values_filled_by_knn": {
+    "has_profile_pic": 1393,
+    "username_length": 692,
+    "fullname_words": 2558,
+    "fullname_digit_ratio": 2558,
+    "name_equals_username": 2558,
+    "has_external_url": 1165
+  },
+  "caps": {
+    "posts": 1000.0,
+    "followers": 296349.0,
+    "following": 7436.0
+  },
+  "rows_capped": {
+    "posts": 10,
+    "followers": 17,
+    "following": 17
+  },
+  "rows_final": 3250,
+  "label_counts": {
+    "Normal": 2007,
+    "Suspicious": 698,
+    "Fake": 545
+  },
+  "label_by_source": {
+    "d1_kaggle": {
+      "Fake": 345,
+      "Normal": 347,
+      "Suspicious": 0
+    },
+    "d2_instafake_fake": {
+      "Fake": 200,
+      "Normal": 965,
+      "Suspicious": 0
+    },
+    "d3_instafake_automated": {
+      "Fake": 0,
+      "Normal": 695,
+      "Suspicious": 698
+    }
+  },
+  "class_weights_balanced": {
+    "Normal": 0.54,
+    "Suspicious": 1.552,
+    "Fake": 1.988
+  },
+  "leakage_check": {
+    "source_guess_accuracy": 0.78,
+    "majority_baseline": 0.429
+  }
+}

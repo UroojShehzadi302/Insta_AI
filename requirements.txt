@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+xgboost
+imbalanced-learn
+shap
+joblib
+matplotlib
+seaborn
+flask
+instaloader
+requests
+pytest
+nbformat
+nbconvert
+ipykernel

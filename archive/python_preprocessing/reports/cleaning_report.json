@@ -1,0 +1,57 @@
+[
+  {
+    "source": "d1_kaggle",
+    "raw_rows": 696,
+    "dropped_missing_core": 0,
+    "dropped_invalid": 0,
+    "dropped_duplicates": 4,
+    "clean_rows": 692,
+    "label_counts": {
+      "Normal": 347,
+      "Fake": 345
+    },
+    "empty_columns": [
+      "username_length"
+    ],
+    "output": "data\\processed\\cleaned_d1.csv"
+  },
+  {
+    "source": "d2_instafake_fake",
+    "raw_rows": 1194,
+    "dropped_missing_core": 0,
+    "dropped_invalid": 0,
+    "dropped_duplicates": 29,
+    "clean_rows": 1165,
+    "label_counts": {
+      "Normal": 965,
+      "Fake": 200
+    },
+    "empty_columns": [
+      "fullname_words",
+      "fullname_digit_ratio",
+      "name_equals_username",
+      "has_external_url"
+    ],
+    "output": "data\\processed\\cleaned_d2.csv"
+  },
+  {
+    "source": "d3_instafake_automated",
+    "raw_rows": 1400,
+    "dropped_missing_core": 0,
+    "dropped_invalid": 1,
+    "dropped_duplicates": 6,
+    "clean_rows": 1393,
+    "label_counts": {
+      "Normal": 695,
+      "Suspicious": 698
+    },
+    "empty_columns": [
+      "has_profile_pic",
+      "fullname_words",
+      "fullname_digit_ratio",
+      "name_equals_username",
+      "is_private"
+    ],
+    "output": "data\\processed\\cleaned_d3.csv"
+  }
+]

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Analysis result · InstaTrust AI{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro"><div><div class="section-kicker">ACCOUNT INTELLIGENCE / RESULT</div><h1>Analysis <span>report.</span></h1><p>Review the prediction and signals returned by InstaTrust AI.</p></div><a class="btn btn-quiet" href="{{ url_for('main.home') }}">← New analysis</a></section>
+{% if error %}
+<div class="result-error"><div class="error-icon">!</div><div><h2>We couldn't fetch this profile</h2><p>{{ error }}</p><a class="btn btn-primary" href="{{ url_for('main.manual') }}">Use manual analysis →</a></div></div>
+{% elif result %}
+{% set tone = 'normal' if result.label == 'Normal' else ('suspicious' if result.label == 'Suspicious' else 'fake') %}
+<section class="result-layout">
+<div class="result-main">
+<div class="result-card">
+<div class="result-top"><span class="section-kicker">FINAL CLASSIFICATION</span><span class="status-pill {{ tone }}">{{ result.label }}</span></div>
+<div class="result-user"><div class="result-avatar">◎</div><div><h2>@{{ result.username }}</h2><span>Instagram account profile</span></div></div>
+<div class="result-divider"></div>
+<div class="prediction-row"><div><small>Machine learning prediction</small><b>{{ result.model_label }}</b></div><div><small>Analysis source</small><b>{{ result.data_source|default('Automatic profile fetch') }}</b></div></div>
+{% if result.probabilities %}<h3 class="subheading">Model probability distribution</h3><div class="prob-list">{% for label, value in result.probabilities.items() %}<div class="prob-item"><div><span>{{ label }}</span><b>{{ "%.2f"|format(value) }}%</b></div><div class="prob-track"><span class="{{ label|lower }}" style="width:{{ value }}%"></span></div></div>{% endfor %}</div>{% endif %}
+</div>
+<div class="result-card"><h3 class="subheading">Why did the AI give this result?</h3>{% if result.reasons %}<ul class="reason-list">{% for reason in result.reasons %}<li><span>✧</span>{{ reason }}</li>{% endfor %}</ul>{% else %}<p>No explanation is available for this analysis.</p>{% endif %}</div>
+</div>
+<aside class="result-side"><div class="result-card"><div class="section-kicker">PROFILE DETAILS</div><div class="profile-detail"><span>Followers</span><b>{{ result.profile.followers|default('—') }}</b></div><div class="profile-detail"><span>Following</span><b>{{ result.profile.following|default('—') }}</b></div><div class="profile-detail"><span>Posts</span><b>{{ result.profile.posts|default('—') }}</b></div><div class="profile-detail"><span>Private account</span><b>{{ 'Yes' if result.profile.is_private else 'No' }}</b></div></div><a class="btn btn-primary full-btn" href="{{ url_for('main.home') }}">Analyze another account →</a></aside>
+</section>
+{% endif %}
+{% endblock %}

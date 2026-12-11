@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Analytics dashboard · InstaTrust AI{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro"><div><div class="section-kicker">OVERVIEW / ANALYTICS</div><h1>Model insights <span>&amp; performance.</span></h1><p>Evaluation analytics from the saved test dataset and trained models.</p></div><a class="btn btn-primary" href="{{ url_for('main.models') }}">Compare models →</a></section>
+<section class="dashboard-stats">
+<div class="stat-card"><span class="stat-label">BEST MODEL</span><b>{{ best_model }}</b><small>Selected from model evaluation</small></div>
+<div class="stat-card"><span class="stat-label">TEST RECORDS</span><b>{{ distribution.values()|sum }}</b><small>Held-out evaluation samples</small></div>
+<div class="stat-card"><span class="stat-label">TEST ACCURACY</span><b>{{ "%.2f"|format(metrics.models.get(best_model, {}).get('test_accuracy', 0)*100) }}<small>%</small></b><small>Best model · saved evaluation</small></div>
+<div class="stat-card"><span class="stat-label">MACRO F1</span><b>{{ "%.2f"|format(metrics.models.get(best_model, {}).get('test_f1_macro', 0)*100) }}<small>%</small></b><small>Best model · saved evaluation</small></div>
+</section>
+<section class="chart-grid">
+<div class="chart-card chart-wide"><div class="chart-title"><div><div class="section-kicker">MODEL BENCHMARK</div><h2>Three-model performance</h2></div><a href="{{ url_for('main.models') }}" class="text-link">Full comparison ↗</a></div><div class="chart-wrap tall"><canvas id="dashboardModelChart"></canvas></div></div>
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">TEST DATASET</div><h2>Class distribution</h2></div></div><div class="chart-wrap"><canvas id="distributionChart"></canvas></div><div class="legend-list">{% for label, count in distribution.items() %}<div><span>{{ label }}</span><b>{{ count }}</b></div>{% endfor %}</div></div>
+</section>
+<section class="chart-grid">
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">MODEL EVALUATION</div><h2>Confusion matrix</h2></div></div><img class="report-image" src="{{ url_for('static', filename='img/plots/confusion_matrix.png') }}" alt="Confusion matrix from model evaluation"></div>
+<div class="chart-card"><div class="chart-title"><div><div class="section-kicker">FEATURE ANALYSIS</div><h2>Feature importance</h2></div></div><img class="report-image" src="{{ url_for('static', filename='img/plots/feature_importance.png') }}" alt="Feature importance chart"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const names={{ metrics.models.keys()|list|tojson }}, data={{ metrics.models|tojson }};
+new Chart(document.getElementById('dashboardModelChart'),{type:'bar',data:{labels:names,datasets:[{label:'Accuracy',data:names.map(n=>data[n].test_accuracy*100),backgroundColor:'#9b8cff',borderRadius:6},{label:'Macro F1',data:names.map(n=>data[n].test_f1_macro*100),backgroundColor:'#45d6d0',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#aeb8d0',usePointStyle:true,boxWidth:8}},tooltip:{backgroundColor:'#171f35'}},scales:{x:{ticks:{color:'#aeb8d0'},grid:{display:false}},y:{min:80,max:100,ticks:{color:'#8490aa',callback:v=>v+'%'},grid:{color:'rgba(145,160,195,.12)'}}}}});
+const distribution={{ distribution|tojson }};
+new Chart(document.getElementById('distributionChart'),{type:'doughnut',data:{labels:Object.keys(distribution),datasets:[{data:Object.values(distribution),backgroundColor:['#45d6d0','#9b8cff','#ff82b2'],borderColor:'#141c30',borderWidth:5,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{color:'#aeb8d0',usePointStyle:true,boxWidth:8,padding:15}}}}});
+</script>
+{% endblock %}

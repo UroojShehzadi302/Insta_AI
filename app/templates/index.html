@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}InstaTrust AI · Account intelligence{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> INTELLIGENT ACCOUNT ANALYSIS</div>
+    <h1>Know who’s<br><span>behind the profile.</span></h1>
+    <p class="hero-text">Analyze Instagram profile signals with machine learning and scam-detection rules. Get a clear risk assessment in seconds.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#analyze">Analyze an account <span>→</span></a><a class="btn btn-quiet" href="{{ url_for('main.dashboard') }}">Explore analytics</a></div>
+    <div class="trust-line"><span class="mini-avatar">✦</span><span>3 ML models evaluated</span><i></i><span>{{ best_model }} selected model</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="scan-card">
+      <div class="scan-top"><span class="scan-dot"></span> PROFILE INTELLIGENCE <span class="scan-live">LIVE UI</span></div>
+      <div class="profile-row"><div class="profile-avatar">◎</div><div><b>@profile_sample</b><small>Instagram profile preview</small></div><span class="verified-shape">✦</span></div>
+      <div class="scan-divider"></div>
+      <div class="scan-stats"><div><b>01</b><small>Profile signals</small></div><div><b>17</b><small>ML features</small></div><div><b>03</b><small>Risk classes</small></div></div>
+      <div class="scan-meter-label"><span>AI assessment pipeline</span><b>READY</b></div><div class="meter"><span></span></div>
+      <div class="scan-foot"><span>⌁ Machine learning</span><span>⌁ Scam rules</span></div>
+    </div>
+    <div class="floating-chip chip-top"><span class="chip-icon">✧</span> Smart detection</div>
+    <div class="floating-chip chip-bottom"><span class="chip-green">●</span> Multi-class analysis</div>
+  </div>
+</section>
+<section class="analysis-section" id="analyze">
+  <div class="section-kicker">START ANALYSIS</div><h2>Check an Instagram account</h2><p class="section-desc">Enter a username or public profile URL to begin.</p>
+  <div class="analyze-panel">
+    <div class="input-icon">◎</div>
+    <form action="{{ url_for('main.check') }}" method="POST" class="analyze-form">
+      <input type="text" name="username" placeholder="@username or instagram.com/username" required>
+      <button class="btn btn-primary" type="submit">Analyze profile <span>→</span></button>
+    </form>
+  </div>
+  <div class="manual-link">Having trouble fetching a profile? <a href="{{ url_for('main.manual') }}">Enter profile details manually →</a></div>
+</section>
+<section class="feature-section">
+  <div class="section-heading"><div><div class="section-kicker">WHAT WE DO</div><h2>More than a simple label.</h2></div><a href="{{ url_for('main.about') }}" class="text-link">How it works ↗</a></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon violet">⌘</div><h3>Machine learning</h3><p>Three classifiers evaluate account signals. XGBoost is selected based on held-out model evaluation.</p><span class="feature-number">01 / MODEL</span></article>
+    <article class="feature-card"><div class="feature-icon cyan">◈</div><h3>Scam indicators</h3><p>Rule-based checks look for suspicious offers, outside-payment requests and other warning signs.</p><span class="feature-number">02 / RULES</span></article>
+    <article class="feature-card"><div class="feature-icon pink">▥</div><h3>Clear insights</h3><p>Review prediction probabilities, reasons and model performance through visual analytics.</p><span class="feature-number">03 / INSIGHTS</span></article>
+  </div>
+</section>
+<section class="bottom-cta"><div><div class="section-kicker">MODEL TRANSPARENCY</div><h2>See how the models compare.</h2><p>Explore accuracy, precision, recall and F1-score side by side.</p></div><a class="btn btn-primary" href="{{ url_for('main.models') }}">View model comparison →</a></section>
+{% endblock %}

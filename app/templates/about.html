@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}About · InstaTrust AI{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="section-kicker">ABOUT THE PROJECT</div><h1>Building trust through<br><span>intelligent signals.</span></h1><p>InstaTrust AI is an academic machine-learning project designed to classify Instagram account profiles into Normal, Suspicious and Fake categories.</p></section>
+<section class="about-grid">
+<div class="about-panel"><div class="feature-icon violet">⌘</div><h2>Hybrid detection approach</h2><p>The system combines a trained machine-learning classifier with rule-based scam indicators. The model analyzes profile-derived features, while the rule engine checks for warning signs such as suspicious offers and payment requests.</p></div>
+<div class="about-panel"><div class="feature-icon cyan">▥</div><h2>Three-class prediction</h2><div class="class-row"><span class="class-badge normal">01</span><div><b>Normal</b><small>No major risk signals identified by the system.</small></div></div><div class="class-row"><span class="class-badge suspicious">02</span><div><b>Suspicious</b><small>Some signals require extra caution.</small></div></div><div class="class-row"><span class="class-badge fake">03</span><div><b>Fake</b><small>Multiple or strong warning signals were identified.</small></div></div></div>
+</section>
+{% endblock %}
